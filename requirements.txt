@@ -1,0 +1,10 @@
+# Tested direct dependencies for this repository (Python 3.14.7, macOS ARM64).
+# Source dependencies are pinned for reproducibility. mpmath is taken from
+# master for its Weierstrass elliptic functions (snapshot: 2026-12-01).
+# This SymPy revision permits development mpmath versions.
+
+sympy @ git+https://github.com/sympy/sympy.git@319ea7a6186edf88bc23d502917242b10314ae51
+mpmath @ git+https://github.com/mpmath/mpmath.git@2bb6aabab4fced0bc59d2da43a49225916d811d6
+numpy==2.5.3
+matplotlib==3.11.2
+marimo==0.25.1
