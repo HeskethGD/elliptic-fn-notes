@@ -1,4 +1,4 @@
-# Elliptic Hamiltonian Systems
+# Notes on Elliptic Functions and Classical Mechanics from a Common Canonical Hamiltonian
 
 Tutorial notes and computational notebooks on elliptic functions and classical
 mechanics, by Graham Hesketh.
