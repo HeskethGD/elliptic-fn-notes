@@ -1,0 +1,207 @@
+\section{The Duffing oscillator}
+\label{sec:duffing}
+
+The Duffing oscillator adds a cubic restoring force to the harmonic
+oscillator. It takes its name from Georg Duffing, whose 1918 monograph
+studied oscillations with a variable natural frequency \cite{Duffing1918}.
+Here we consider the conservative, unforced hardening case, in which
+the restoring force grows faster than linearly with displacement.
+The connection with the hierarchy uses the same invariant three-mode
+family as the Euler top, but projects one mode to displacement and a
+product of two modes to velocity.
+
+\subsection{The hierarchy and the oscillator projection}
+
+Choose $N=3$, $\beta_j=1$, $c=1$ and $a_j=a_{j,k}=0$ in
+\eqref{eq:hierarchy-hamiltonian}. The invariant restriction $v_j=-u_j$
+again gives $a_0=0$ and
+\begin{equation}
+u_1'=u_2u_3,\qquad u_2'=u_3u_1,\qquad u_3'=u_1u_2,
+\qquad v_j=-u_j.
+\label{eq:duffing-reduced-modes}
+\end{equation}
+We seek the normalised Duffing equations \cite[Chap.~2, p.~13]{Rand2012}
+\begin{equation}
+U'=V,\qquad V'=-U-\alpha U^3,\qquad \alpha>0,
+\label{eq:duffing-equations}
+\end{equation}
+with the same independent variable $z$. Put
+$U=\Lambda u_1$, $V=\Lambda u_2u_3$, so that $U'=V$ holds
+immediately. Retain $u_j^2=\rho-\gamma_j$ and
+$\sum_j\gamma_j=0$. Then
+\begin{equation}
+u_2^2+u_3^2=2u_1^2+3\gamma_1,\qquad
+V'=\Lambda u_1(u_2^2+u_3^2)
+   =\frac{2}{\Lambda^2}U^3+3\gamma_1U.
+\label{eq:duffing-projection-derivation}
+\end{equation}
+Matching the cubic and linear terms fixes
+\begin{equation}
+\boxed{\Lambda=i\sqrt{\frac2\alpha},\qquad
+\gamma_1=-\frac13,\qquad
+U=\Lambda u_1=-\Lambda v_1,\quad
+V=\Lambda u_2u_3=\Lambda v_2v_3.}
+\label{eq:duffing-projection}
+\end{equation}
+Thus the unit linear restoring coefficient is selected by the conserved
+initial-data constraint
+\begin{equation}
+2u_1^2-u_2^2-u_3^2=-3\gamma_1=1.
+\label{eq:duffing-constraint}
+\end{equation}
+It is preserved because every $u_j^2$ has derivative $2u_1u_2u_3$.
+The oscillator energy is
+\begin{equation}
+K=\frac{U^2+V^2}{2}+\frac\alpha4U^4,\qquad
+K'=V(U+\alpha U^3+V')=0.
+\label{eq:duffing-energy}
+\end{equation}
+
+\subsection{Initial data and the scalar elliptic equation}
+
+For real initial displacement $U_0$ and velocity $V_0$, define
+\begin{equation}
+R=1+\alpha U_0^2,\qquad
+D=\sqrt{R^2+2\alpha V_0^2}=\sqrt{1+4\alpha K}.
+\label{eq:duffing-lift-constants}
+\end{equation}
+A consistent lift to the canonical modes is
+\begin{equation}
+\begin{aligned}
+u_1(0)&=-i\sqrt{\frac\alpha2}\,U_0,\qquad
+u_2(0)=\frac{\sqrt\alpha\,V_0}{\sqrt{D+R}},\\
+u_3(0)&=-\frac{i}{\sqrt2}\sqrt{D+R},\qquad
+v_j(0)=-u_j(0).
+\end{aligned}
+\label{eq:duffing-initial-lift}
+\end{equation}
+Indeed $\Lambda u_1(0)=U_0$ and
+$\Lambda u_2(0)u_3(0)=V_0$. Moreover,
+$u_2(0)^2=(D-R)/2$ and $u_3(0)^2=-(D+R)/2$, which verify
+\eqref{eq:duffing-constraint}. Since $R\ge1$, this lift is regular
+for all real $U_0,V_0$ when $\alpha>0$.
+
+The definitions $\rho=\frac13\sum_j u_j^2$ and
+$\gamma_j=\rho(0)-u_j(0)^2$ now give
+\begin{equation}
+\gamma_1=-\frac13,\qquad
+\gamma_2=\frac16-\frac D2,\qquad
+\gamma_3=\frac16+\frac D2.
+\label{eq:duffing-gamma}
+\end{equation}
+Hence the common scalar equation and invariants are
+\begin{align}
+\rho'^2&=4\prod_j(\rho-\gamma_j)=4\rho^3-g_2\rho-g_3,\notag\\
+g_2&=\frac43+4\alpha K,\qquad
+g_3=\frac8{27}+\frac43\alpha K.
+\label{eq:duffing-invariants}
+\end{align}
+The projection also expresses the scalar coordinate directly in
+mechanical variables:
+\begin{equation}
+\rho=-\frac\alpha2U^2-\frac13,\qquad \rho'=-\alpha UV.
+\label{eq:duffing-mechanical-rho}
+\end{equation}
+Substituting $V^2=2K-U^2-\alpha U^4/2$ recovers exactly
+\eqref{eq:duffing-invariants}, providing a check from the oscillator energy.
+For $K>0$ the roots are distinct. The scalar solution is
+\begin{equation}
+\rho(z)=\wp(z-z_0),\qquad
+\wp(-z_0)=-\frac\alpha2U_0^2-\frac13,\qquad
+\wp'(-z_0)=-\alpha U_0V_0.
+\label{eq:duffing-rho-solution}
+\end{equation}
+All elliptic functions below use the invariants in
+\eqref{eq:duffing-invariants}; both coordinates of the initial elliptic
+point are retained.
+
+\subsection{Logarithmic derivatives and the sigma solution}
+
+Choose the half-periods $h_j=\mu_j-z_0$ by
+$\wp(h_j)=\gamma_j$, $\wp'(h_j)=0$. The canonical logarithmic
+equations \eqref{eq:three-mode-logarithmic-rho} become
+\begin{align}
+\frac{d\log u_j}{dz}=\frac{d\log v_j}{dz}
+&=-\frac{\rho'}{2(\gamma_j-\rho)}\notag\\
+&=\zeta(z-z_0+h_j)-\zeta(z-z_0)-\zeta(h_j).
+\label{eq:duffing-logarithmic-equations}
+\end{align}
+As before, the last equality follows from \eqref{eq:zeta-addition}.
+Integration gives
+\begin{equation}
+F_j(z)=\frac{\sigma(z-z_0+h_j)}{\sigma(z-z_0)\sigma(h_j)}
+          e^{-z\zeta(h_j)},\qquad
+u_j(z)=\epsilon_jF_j(z),\quad v_j(z)=-u_j(z).
+\label{eq:duffing-mode-solution}
+\end{equation}
+For nonzero initial modes, $\epsilon_j=u_j(0)/F_j(0)$.
+An initial zero is normalised by its first nonzero derivative using
+\eqref{eq:duffing-reduced-modes}, as in the Jacobi example.
+Together with \eqref{eq:duffing-rho-solution}, this fixes the coupled
+product $u_1u_2u_3=\wp'(z-z_0)/2$.
+The oscillator solution is therefore
+\begin{equation}
+\boxed{U(z)=\Lambda\epsilon_1F_1(z),\qquad
+V(z)=\Lambda\epsilon_2\epsilon_3F_2(z)F_3(z).}
+\label{eq:duffing-sigma-solution}
+\end{equation}
+When every initial mode is nonzero, these may also be written as
+$U=U_0F_1(z)/F_1(0)$ and
+$V=V_0F_2(z)F_3(z)/[F_2(0)F_3(0)]$.
+At a turning point $V_0=0$, the latter ratio must be replaced by
+the derivative-normalised expression \eqref{eq:duffing-sigma-solution};
+the velocity does not remain zero. The equilibrium $K=0$ gives
+$U=V=0$, and the harmonic case $\alpha\to0$ is obtained by a limit.
+
+For comparison with Section~\ref{sec:jacobi}, set
+\begin{equation}
+A=\sqrt{\frac{D-1}{\alpha}},\qquad
+\Omega=\sqrt D,\qquad m=\frac{D-1}{2D}.
+\label{eq:duffing-jacobi-parameters}
+\end{equation}
+The equivalent Jacobi form is
+\begin{equation}
+\begin{aligned}
+U(z)&=A\,\mathrm{cn}(\Omega z+\theta,m),\\
+V(z)&=-A\Omega\,\mathrm{sn}(\Omega z+\theta,m)
+                   \mathrm{dn}(\Omega z+\theta,m).
+\end{aligned}
+\label{eq:duffing-jacobi-solution}
+\end{equation}
+The phase $\theta$ is chosen to satisfy both $U(0)=U_0$ and $V(0)=V_0$.
+The Jacobi equations \eqref{eq:jacobi-initial-value-system}, together with
+$\Omega^2(1-2m)=1$ and $2m\Omega^2/A^2=\alpha$, verify
+\eqref{eq:duffing-equations}. This gives an independent elliptic-function
+check of the sigma projection. An introduction to the elliptic-function
+solution of the conservative oscillator is given by Rand
+\cite[\S2.2]{Rand2012}.
+
+Duffing reductions also occur in nonlinear optics: Holm treats optical
+travelling-wave pulses \cite[\S4.5]{Holm2011}, while Sarma et al. obtain
+a Duffing equation for a Stokes parameter of a PT-symmetric nonlinear
+coupler \cite[\S VI, Eq.~(19)]{Sarma2014}.
+
+\subsection{Numerical illustration}
+
+\input{figures/duffing-validation}
+Take $\alpha=0.62$, $U_0=3.234$ and $V_0=1.34$.
+Figure~\ref{fig:duffing} compares the sigma projection with independent
+integration of the Duffing equations. On the plotted grid, their maximum
+componentwise difference is $\DuffingIntegrationError$; comparison with
+\eqref{eq:duffing-jacobi-solution} gives $\DuffingJacobiError$.
+The elliptic evaluations use 50-digit arithmetic, and the maximum energy
+error is $\DuffingEnergyError$. The companion notebook also checks the
+canonical and projected differential equations and the invariant constraint.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/duffing.pdf}
+\caption{Conservative Duffing motion for $\alpha=0.62$,
+$U(0)=3.234$, $V(0)=1.34$ on $0\le z\le|8\omega_1|$.
+Solid and dashed black lines are the displacement and velocity from the
+canonical sigma solution; grey lines give the equivalent projection
+from the $v_j$ modes. Circles and squares show independent numerical
+integration. There are 201 analytic samples and 20 markers per variable;
+the integration uses 8000 fourth-order Runge--Kutta steps.}
+\label{fig:duffing}
+\end{figure}

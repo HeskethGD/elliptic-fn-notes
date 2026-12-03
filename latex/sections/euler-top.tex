@@ -1,0 +1,169 @@
+\section{The Euler top}
+\label{sec:euler-top}
+
+The Euler top describes a rigid body rotating without an external torque.
+Euler's systematic treatment of rigid-body motion appeared in his 1765
+\emph{Theoria motus corporum solidorum seu rigidorum} \cite{Euler1765}.
+Although the angular momentum is fixed in space, its components along the
+body's principal axes generally vary. These components give a mechanical
+interpretation of the same three-mode invariant family used for the Jacobi
+functions: the moments of inertia enter through a constant projection,
+while the common scalar motion remains elliptic.
+
+\subsection{The invariant family and the mechanical projection}
+
+In the hierarchy choose $N=3$, $\beta_j=1$, $c=1$ and
+$a_j=a_{j,k}=0$. As in Section~\ref{sec:jacobi}, the initial restriction
+$v_j(0)=-u_j(0)$ is preserved, and $H_3=0$ gives $a_0=0$.
+The restricted canonical equations are
+\begin{equation}
+u_1'=u_2u_3,\qquad u_2'=u_3u_1,\qquad u_3'=u_1u_2,
+\qquad v_j=-u_j.
+\label{eq:euler-reduced-modes}
+\end{equation}
+Let $I_j$ be distinct principal moments of inertia and put
+$\alpha_j=I_j^{-1}$. In body coordinates the angular-momentum components
+$S_j$ obey Euler's equations
+\cites[Chap.~I]{Audin1996}[Chap.~VI, section~69]{Whittaker1937}[\S2.2.4]{Holm2011}
+\begin{equation}
+\begin{aligned}
+\dot S_1&=(\alpha_3-\alpha_2)S_2S_3,\\
+\dot S_2&=(\alpha_1-\alpha_3)S_3S_1,\\
+\dot S_3&=(\alpha_2-\alpha_1)S_1S_2.
+\end{aligned}
+\label{eq:euler-mechanical-equations}
+\end{equation}
+Choose square roots once and define
+\begin{align}
+p&=\sqrt{\alpha_3-\alpha_2},&
+q&=\sqrt{\alpha_1-\alpha_3},&
+r&=\sqrt{\alpha_2-\alpha_1},\notag\\
+d_1&=\frac1{qr},&d_2&=\frac1{rp},&d_3&=\frac1{pq}.
+\label{eq:euler-scalings}
+\end{align}
+The projection and initial-data lift are
+\begin{equation}
+\boxed{S_j(t)=d_ju_j(t)=-d_jv_j(t),\qquad
+u_j(0)=\frac{S_j(0)}{d_j},\quad v_j(0)=-\frac{S_j(0)}{d_j}.}
+\label{eq:euler-projection}
+\end{equation}
+Here $z=t$, so no change of time is needed. For example,
+$d_1/(d_2d_3)=p^2=\alpha_3-\alpha_2$, and hence
+$\dot S_1=d_1u_2u_3=(\alpha_3-\alpha_2)S_2S_3$.
+The other two equations follow cyclically. The canonical modes and the
+constants $d_j$ can be complex even when all $S_j$ are real.
+
+The kinetic energy and squared angular-momentum magnitude are
+\begin{equation}
+K_0=\frac12\sum_{j=1}^3\alpha_jS_j^2,\qquad
+K_2=\sum_{j=1}^3S_j^2.
+\label{eq:euler-mechanical-integrals}
+\end{equation}
+Their derivatives vanish in \eqref{eq:euler-mechanical-equations}:
+the coefficients of $S_1S_2S_3$ cancel in each sum. Thus the motion
+lies on the intersection of a constant-energy ellipsoid and a sphere
+in angular-momentum space.
+
+\subsection{The scalar coordinate and the sigma solution}
+
+Keep the definitions of $\rho$ and $\gamma_j$ from
+\eqref{eq:three-mode-rho-definition}--\eqref{eq:three-mode-rho-gamma}.
+For the lifted initial data they read
+\begin{equation}
+\rho=\frac13\sum_j u_j^2,\qquad
+\rho(0)=\frac13\sum_j\frac{S_j(0)^2}{d_j^2},\qquad
+\gamma_j=\rho(0)-\frac{S_j(0)^2}{d_j^2}.
+\label{eq:euler-rho-gamma}
+\end{equation}
+Consequently $\sum_j\gamma_j=0$, $u_j^2=\rho-\gamma_j$ and
+$\rho'=2u_1u_2u_3$. The common scalar equation becomes
+\begin{align}
+\rho'^2&=4\prod_{j=1}^3(\rho-\gamma_j)
+         =4\rho^3-g_2\rho-g_3,\notag\\
+g_2&=-4(\gamma_1\gamma_2+\gamma_1\gamma_3+\gamma_2\gamma_3),
+\qquad g_3=4\gamma_1\gamma_2\gamma_3.
+\label{eq:euler-scalar-cubic}
+\end{align}
+For a nonsingular cubic,
+\begin{equation}
+\rho(t)=\wp(t-z_0),\qquad
+\wp(-z_0)=\rho(0),\qquad
+\wp'(-z_0)=2\prod_j\frac{S_j(0)}{d_j}.
+\label{eq:euler-scalar-solution}
+\end{equation}
+Both coordinates of the initial elliptic point are needed: the derivative
+fixes the direction of motion. All elliptic functions in this section
+use the invariants in \eqref{eq:euler-scalar-cubic}.
+
+The distinguished points $h_j=\mu_j-z_0$ satisfy
+\begin{equation}
+\wp(h_j)=\gamma_j,\qquad \wp'(h_j)=0.
+\label{eq:euler-distinguished-points}
+\end{equation}
+They are therefore half-periods. Match each half-period to its value
+$\gamma_j$; the mode labels need not follow the ordering of the real roots.
+The logarithmic derivatives of both canonical modes reduce to
+\begin{align}
+\frac{d\log u_j}{dt}=\frac{d\log v_j}{dt}
+&=-\frac{\rho'}{2(\gamma_j-\rho)}\notag\\
+&=\zeta(t-z_0+h_j)-\zeta(t-z_0)-\zeta(h_j).
+\label{eq:euler-logarithmic-equations}
+\end{align}
+The last equality is the zeta addition identity
+\eqref{eq:zeta-addition} with $\wp'(h_j)=0$.
+Integrating gives the same half-period factors as in
+\eqref{eq:jacobi-mode-sigma}, now evaluated at the mechanical initial data:
+\begin{equation}
+F_j(t)=\frac{\sigma(t-z_0+h_j)}{\sigma(t-z_0)\sigma(h_j)}
+       e^{-t\zeta(h_j)}.
+\label{eq:euler-sigma-factors}
+\end{equation}
+Normalising and projecting yields
+\begin{equation}
+\boxed{u_j(t)=u_j(0)\frac{F_j(t)}{F_j(0)},\qquad
+v_j(t)=-u_j(t),\qquad
+S_j(t)=S_j(0)\frac{F_j(t)}{F_j(0)}.}
+\label{eq:euler-sigma-solution}
+\end{equation}
+The initial derivative in \eqref{eq:euler-scalar-solution} and these
+normalisations enforce the coupled sign condition
+$u_1u_2u_3=\wp'(t-z_0)/2$. This information would be lost by choosing
+three square roots of $\wp(t-z_0)-\gamma_j$ independently.
+
+Formula \eqref{eq:euler-sigma-solution} assumes $F_j(0)\ne0$.
+If an initial mode vanishes, its initial slope fixes the coefficient,
+as in \eqref{eq:jacobi-zero-mode-normalisation}; equivalently one may
+normalise at another regular point. Repeated roots of the scalar cubic
+are treated by elliptic limits. Equal moments of inertia also make
+\eqref{eq:euler-scalings} singular and require a different projection.
+
+\subsection{Numerical illustration}
+
+\input{figures/euler-validation}
+Take inverse moments and initial angular momentum
+\begin{equation}
+(\alpha_1,\alpha_2,\alpha_3)=(0.62,0.37,0.83),\qquad
+\mathbf S(0)=(3.234,1.34,4.14).
+\label{eq:euler-numerical-data}
+\end{equation}
+Figure~\ref{fig:euler} compares the projected sigma solution with an
+independent integration of \eqref{eq:euler-mechanical-equations}.
+The maximum componentwise difference on the plotted grid is
+$\EulerIntegrationError$. The sigma evaluations use 50-digit arithmetic;
+their maximum errors in $K_0$ and $K_2$ are
+$\EulerEnergyError$ and $\EulerMomentumError$, respectively.
+The companion notebook also checks the six canonical equations and
+independently integrates the canonical modes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/euler.pdf}
+\caption{Body angular momentum of the torque-free Euler top for
+\eqref{eq:euler-numerical-data} on $0\le t\le|8\omega_1|$.
+Black lines are the sigma solution projected from $u_j$; grey lines
+give the equivalent projection from $-v_j$. Circles, squares and
+triangles show independent numerical integration for $S_1,S_2,S_3$.
+There are 201 analytic samples and 20 markers per component; the
+integration uses 8000 fourth-order Runge--Kutta steps.}
+\label{fig:euler}
+\end{figure}

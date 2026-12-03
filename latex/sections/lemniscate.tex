@@ -1,0 +1,201 @@
+\section{Lemniscate functions and exponentials}
+\label{sec:lemniscate}
+
+Bernoulli introduced his figure-of-eight lemniscate in 1694
+\cite{MacTutorLemniscate}. Its arc length leads to elliptic integrals
+\cite[\S19.30]{DLMF}, and their inverses play a role analogous to the
+trigonometric functions for the circle. Here the lemniscate sine and
+cosine come from an equal-mode reduction of a four-mode Hamiltonian,
+the fourth-order counterpart of the Dixon construction. Their complex
+combinations give lemniscate exponentials, whose sigma formulas involve
+a quarter-period point.
+
+\subsection{The four-mode member of the hierarchy}
+
+In \eqref{eq:hierarchy-hamiltonian}, choose $N=4$, $\beta_j=1$,
+$c=-i/4$, $a_j=-i$, $a_{j,l}=-i/16$ for all $j,l$, and $a_0=4k$.
+Writing $X=\sum_j u_jv_j$, the Hamiltonian is
+\begin{equation}
+H_4=-\frac i4\left(\prod_{j=1}^4u_j+\prod_{j=1}^4v_j\right)
+                  +iX+\frac i{32}X^2-4k.
+\label{eq:lemniscate-four-mode-hamiltonian}
+\end{equation}
+Derive its eight equations before selecting equal initial modes.
+The invariant family $u_j=u$, $v_j=v$ then satisfies
+\begin{equation}
+u'=iu+\frac i4u^2v-\frac i4v^3,\qquad
+v'=-iv-\frac i4uv^2+\frac i4u^3.
+\label{eq:lemniscate-canonical-equations}
+\end{equation}
+On this family $H_4=4H_1$, where
+\begin{equation}
+H_1=\mathcal K-k,\qquad
+\mathcal K=-\frac i{16}(u^4+v^4)+\frac i8u^2v^2+iuv.
+\label{eq:lemniscate-one-pair-hamiltonian}
+\end{equation}
+The Hamiltonian $H_1$ generates the same equations in $z$.
+It is the weighted one-pair member with $N=1$, $\beta_1=4$,
+$c=-i/16$, $a_1=-i$, $a_{1,1}=-i/4$ and $a_0=k$.
+As in the Dixon example, we retain the scalar coordinate of the
+equal-mode system before identifying the pairs.
+
+\subsection{The lemniscate projection}
+
+Set
+\begin{equation}
+u=C+iS,\qquad v=C-iS,\qquad
+C=\frac{u+v}{2},\quad S=\frac{u-v}{2i}.
+\label{eq:lemniscate-projection}
+\end{equation}
+Substituting \eqref{eq:lemniscate-canonical-equations} gives
+\begin{equation}
+S'=(1+S^2)C,\qquad C'=-(1+C^2)S.
+\label{eq:lemniscate-real-equations}
+\end{equation}
+The initial values $u(0)=v(0)=1$ give $S(0)=0$, $C(0)=1$ and
+define the lemniscate sine $S=\mathrm{sl}(z)$ and lemniscate cosine
+$C=\mathrm{cl}(z)$ in the normalisation used here. In these variables
+\begin{equation}
+\mathcal K=i(C^2+S^2+C^2S^2),\qquad k=i.
+\label{eq:lemniscate-energy}
+\end{equation}
+Consequently
+\begin{equation}
+C^2+S^2+C^2S^2=1,\qquad
+C^2=\frac{1-S^2}{1+S^2},\qquad S'^2=1-S^4.
+\label{eq:lemniscate-identities}
+\end{equation}
+The sign is fixed by $S'(0)=1$. Near zero this means
+$z=\int_0^{S(z)}(1-s^4)^{-1/2}\,ds$ on the branch positive at zero,
+which identifies the lemniscatic inverse integral.
+The complex combinations
+\begin{equation}
+\boxed{u=\mathrm{cl}(z)+i\,\mathrm{sl}(z),\qquad
+v=\mathrm{cl}(z)-i\,\mathrm{sl}(z)}
+\label{eq:lemniscate-exponentials}
+\end{equation}
+are called lemniscate exponentials here by analogy with Euler's formula
+$e^{iz}=\cos z+i\sin z$ and its counterpart
+$e^{-iz}=\cos z-i\sin z$: lemniscate cosine and sine take the places
+of ordinary cosine and sine. On the real axis,
+$v=\overline u$ and $|u|^2=C^2+S^2=1-C^2S^2$, so their modulus
+varies with $z$.
+
+\subsection{The scalar coordinate and its quarter-period point}
+
+The four-mode definitions \eqref{eq:hierarchy-rho-definition} and
+\eqref{eq:hierarchy-rho-gamma} reduce to
+\begin{equation}
+\rho=-uv,\qquad \gamma_j=0\quad(j=1,\ldots,4),\qquad
+\rho'=-\frac i4(u^4-v^4).
+\label{eq:lemniscate-rho-gamma}
+\end{equation}
+On the energy level $\mathcal K=i$, elimination of the sum
+$u^4+v^4=2\rho^2-16\rho-16$ gives
+\begin{equation}
+\rho'^2=4\rho^3-12\rho^2-32\rho-16.
+\label{eq:lemniscate-rho-cubic}
+\end{equation}
+Although the interaction contains four modes, this equal-mode energy
+level reduces to a cubic. The substitution $w=\rho-1$ gives
+\begin{equation}
+w'^2=4w^3-44w-56,\qquad
+\rho=1+\wp(z-z_0),\qquad uv=-1-\wp(z-z_0).
+\label{eq:lemniscate-weierstrass-solution}
+\end{equation}
+All Weierstrass functions below use $(g_2,g_3)=(44,56)$.
+These invariants describe the product $uv$; they need not be the
+invariants of a Weierstrass representation of $\mathrm{sl}$ itself.
+The initial conditions require $\wp(-z_0)=-2$, $\wp'(-z_0)=0$.
+
+Choose a point $\nu$ by both coordinates:
+\begin{equation}
+\wp(\nu)=-1,\qquad \wp'(\nu)=4i.
+\label{eq:lemniscate-quarter-point}
+\end{equation}
+Here $\wp''(\nu)=6\wp(\nu)^2-44/2=-16$, so duplication yields
+\begin{equation}
+\wp(2\nu)=-2,\qquad \wp'(2\nu)=0.
+\label{eq:lemniscate-duplication}
+\end{equation}
+Thus $2\nu$ is a nonzero half-period and $4\nu$ is a lattice period.
+We may take $z_0=2\nu$, satisfying both initial product conditions.
+
+\subsection{Logarithmic derivatives and the sigma solution}
+
+The Hamiltonian and the product derivative give, on $k=i$,
+\begin{equation}
+\frac{u'}u=-i+\frac{\rho'-4i}{2\rho},\qquad
+\frac{v'}v=i+\frac{\rho'+4i}{2\rho}.
+\label{eq:lemniscate-logarithmic-rho}
+\end{equation}
+Substitute \eqref{eq:lemniscate-weierstrass-solution} and put $Z=z-z_0$.
+Since $uv=\wp(\nu)-\wp(Z)$, these become
+\begin{align}
+\frac{u'}u&=-i+
+       \frac{\wp'(Z)-\wp'(\nu)}{2[\wp(Z)-\wp(\nu)]},\notag\\
+\frac{v'}v&=i+
+       \frac{\wp'(Z)+\wp'(\nu)}{2[\wp(Z)-\wp(\nu)]}.
+\label{eq:lemniscate-logarithmic-wp}
+\end{align}
+The same zeta addition identity used in the three-mode examples gives
+\begin{align}
+\frac{u'}u&=\zeta(Z+\nu)-\zeta(Z)-\zeta(\nu)-i,\notag\\
+\frac{v'}v&=\zeta(Z-\nu)-\zeta(Z)+\zeta(\nu)+i.
+\label{eq:lemniscate-logarithmic-zeta}
+\end{align}
+Integrating and normalising at $u(0)=v(0)=1$ gives
+\begin{equation}
+\boxed{\begin{aligned}
+u(z)&=\frac{\sigma(z-z_0+\nu)\sigma(-z_0)}
+ {\sigma(z-z_0)\sigma(-z_0+\nu)}
+ e^{-z[\zeta(\nu)+i]},\\
+v(z)&=\frac{\sigma(z-z_0-\nu)\sigma(-z_0)}
+ {\sigma(z-z_0)\sigma(-z_0-\nu)}
+ e^{z[\zeta(\nu)+i]},\qquad z_0=2\nu.
+\end{aligned}}
+\label{eq:lemniscate-sigma-solution}
+\end{equation}
+The functions $\mathrm{sl}=(u-v)/(2i)$ and $\mathrm{cl}=(u+v)/2$
+follow by projection. The sign $\wp'(\nu)=4i$ fixes the signs of
+the sigma shifts and exponentials. Period representatives are used
+consistently, and ratios are evaluated in regular local charts.
+
+An independent Jacobi representation is
+\begin{equation}
+\mathrm{sl}(z)=\mathrm{sn}(z,-1),\qquad
+\mathrm{cl}(z)=\mathrm{cd}(z,-1)
+             =\frac{\mathrm{cn}(z,-1)}{\mathrm{dn}(z,-1)}.
+\label{eq:lemniscate-jacobi}
+\end{equation}
+Here $-1$ is the Jacobi parameter $m$.
+For example, $\mathrm{dn}^2(z,-1)=1+\mathrm{sn}^2(z,-1)$ makes
+the derivative of $\mathrm{sn}$ equal to $(1+S^2)C$; differentiating
+$\mathrm{cn}/\mathrm{dn}$ gives $-(1+C^2)S$.
+The initial values agree with \eqref{eq:lemniscate-real-equations}.
+
+\subsection{Numerical illustration}
+
+\input{figures/lemniscate-validation}
+Figure~\ref{fig:lemniscate} compares the projected sigma solution with
+independent integration of \eqref{eq:lemniscate-real-equations} over two
+real periods, $0\le z\le8K(-1)$. Their maximum componentwise difference
+on the plotted grid is $\LemniscateIntegrationError$.
+Comparison with the native Jacobi functions in
+\eqref{eq:lemniscate-jacobi} gives $\LemniscateJacobiError$, and the
+maximum error in the first integral \eqref{eq:lemniscate-identities}
+is $\LemniscateInvariantError$. The elliptic evaluations use 50-digit
+arithmetic. The companion notebook also independently integrates the
+one-pair equations and all eight four-mode canonical equations.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/lemniscate.pdf}
+\caption{Lemniscate cosine and sine on $0\le z\le8K(-1)$.
+Solid and dashed lines are the projected sigma solutions for
+$\mathrm{cl}=\operatorname{Re}u$ and $\mathrm{sl}=\operatorname{Im}u$;
+circles and squares show independent numerical integration.
+There are 201 analytic samples and 20 markers per function; the
+integration uses 8000 fourth-order Runge--Kutta steps.}
+\label{fig:lemniscate}
+\end{figure}

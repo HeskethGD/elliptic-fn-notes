@@ -1,0 +1,115 @@
+\section{Elliptic functions and identities}
+\label{sec:elliptic-identities}
+
+We collect the identities used to integrate the mode equations and compare
+their solutions. Our conventions are the standard Weierstrass
+normalisations; definitions, addition identities and periodicity formulas
+can be found in \cite[\S\S23.2, 23.3 and 23.10]{DLMF}.
+
+\subsection{The elliptic curve and its half-periods}
+
+For a nonsingular pair of invariants $g_2,g_3$, define
+\begin{equation}
+\Delta=g_2^3-27g_3^2\ne0.
+\label{eq:elliptic-discriminant}
+\end{equation}
+The Weierstrass function satisfies
+\begin{equation}
+\wp'(z)^2=4\wp(z)^3-g_2\wp(z)-g_3,
+\qquad \wp''(z)=6\wp(z)^2-\frac{g_2}{2}.
+\label{eq:weierstrass-equation}
+\end{equation}
+Choose generating half-periods $\omega_1,\omega_3$ with
+$\operatorname{Im}(\omega_3/\omega_1)>0$. The period lattice is
+\begin{equation}
+\mathbb L=\{2n\omega_1+2l\omega_3:n,l\in\mathbb Z\}.
+\label{eq:period-lattice}
+\end{equation}
+We use the representative $\omega_2=\omega_1+\omega_3$ for the third
+nonzero half-period. Put $e_j=\wp(\omega_j)$ and
+$\eta_j=\zeta(\omega_j)$. Then
+\begin{equation}
+\wp'(\omega_j)=0,\quad
+e_1+e_2+e_3=0,\quad
+4w^3-g_2w-g_3=4\prod_{j=1}^3(w-e_j).
+\label{eq:half-period-roots}
+\end{equation}
+The labels $e_j$ refer to the chosen half-periods; an ordering of real
+roots is imposed only when needed. Unless parameters are displayed,
+$\wp(z),\zeta(z),\sigma(z)$ in an identity share the same invariants.
+
+The logarithmic derivative relations and parity conventions are
+\begin{align}
+\zeta(z)&=\frac{\sigma'(z)}{\sigma(z)},&
+\zeta'(z)&=-\wp(z),
+\label{eq:elliptic-derivatives}\\
+\wp(-z)&=\wp(z),&
+\wp'(-z)&=-\wp'(z),\notag\\
+\zeta(-z)&=-\zeta(z),&
+\sigma(-z)&=-\sigma(z).
+\label{eq:elliptic-parity}
+\end{align}
+Near the origin, $\sigma(z)=z+O(z^5)$,
+$\zeta(z)=z^{-1}+O(z^3)$ and $\wp(z)=z^{-2}+O(z^2)$.
+These normalisations fix the constants in the sigma formulas below.
+
+\subsection{Product, addition and duplication formulas}
+
+The sigma product identity is
+\begin{equation}
+\frac{\sigma(X+Y)\sigma(X-Y)}{\sigma(X)^2\sigma(Y)^2}
+ =\wp(Y)-\wp(X).
+\label{eq:sigma-product}
+\end{equation}
+It recovers a modal power from a pair of sigma ratios. To integrate the
+individual modes, we use
+\begin{equation}
+\zeta(X+Y)-\zeta(X)-\zeta(Y)
+ =\frac{\wp'(X)-\wp'(Y)}{2[\wp(X)-\wp(Y)]}.
+\label{eq:zeta-addition}
+\end{equation}
+Replacing $Y$ by $-Y$ and using parity gives the corresponding formula
+for $\zeta(X-Y)$. Together with
+\eqref{eq:elliptic-derivatives}, this turns rational expressions in
+$\wp,\wp'$ into logarithmic sigma derivatives.
+
+The addition and duplication identities needed for special elliptic
+points are
+\begin{align}
+\wp(X+Y)&=-\wp(X)-\wp(Y)
+ +\frac14\left(\frac{\wp'(X)-\wp'(Y)}{\wp(X)-\wp(Y)}\right)^2,
+\label{eq:wp-addition}\\
+\wp(2Y)&=-2\wp(Y)+\frac14\left(\frac{\wp''(Y)}{\wp'(Y)}\right)^2,
+\label{eq:wp-duplication}\\
+\zeta(2Y)&=2\zeta(Y)+\frac{\wp''(Y)}{2\wp'(Y)},
+\label{eq:zeta-duplication}\\
+\wp'(Y)&=-\frac{\sigma(2Y)}{\sigma(Y)^4}.
+\label{eq:sigma-doubling}
+\end{align}
+Formulas with vanishing denominators are interpreted through appropriate
+limits. In particular, half-periods are specified directly by
+\eqref{eq:half-period-roots}.
+
+\subsection{Quasi-periodicity and choice of representatives}
+
+For $\Omega=n\omega_1+l\omega_3$ and
+$E=n\eta_1+l\eta_3$, with integers $n,l$,
+\begin{align}
+\wp(z+2\Omega)&=\wp(z),\notag\\
+\zeta(z+2\Omega)&=\zeta(z)+2E,
+\label{eq:zeta-quasiperiodicity}\\
+\sigma(z+2\Omega)&=(-1)^{n+l+nl}
+                 e^{2E(z+\Omega)}\sigma(z).
+\label{eq:sigma-quasiperiodicity}
+\end{align}
+For the chosen representatives,
+\begin{equation}
+\eta_2=\eta_1+\eta_3,\qquad
+\eta_1\omega_3-\eta_3\omega_1=\frac{\pi i}{2}.
+\label{eq:legendre-relation}
+\end{equation}
+Although changing an elliptic point by a lattice period does not change
+its $\wp$ or $\wp'$ value, it changes its sigma and zeta factors.
+The associated exponential and amplitude constants must be changed
+consistently. An inverse-$\wp$ prescription therefore specifies both
+coordinates $(\wp(Y),\wp'(Y))$, together with compatible representatives.

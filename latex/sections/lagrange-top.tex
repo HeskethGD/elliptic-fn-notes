@@ -1,0 +1,299 @@
+\section{The Lagrange top}
+\label{sec:lagrange-top}
+
+The Lagrange top is a heavy rigid body with a fixed point, equal transverse
+moments of inertia and its centre of mass on the symmetry axis. It belongs
+to the classical rigid-body problems treated in Lagrange's
+\emph{M\'echanique analitique} of 1788 \cite{Lagrange1788}.
+Gravity couples the body angular momentum to the direction of the vertical;
+the changing inclination of the symmetry axis is called nutation.
+Here the general three-mode sigma solution supplies both the angular
+momentum and the body components of the vertical through an explicit
+projection.
+
+\subsection{The canonical member and its scalar solution}
+
+Choose $N=3$, $\beta_j=1$, $c=1$ and $a_{j,k}=0$ in
+\eqref{eq:hierarchy-hamiltonian}, retaining the linear coefficients $a_j$.
+The Hamiltonian and equations are \eqref{eq:three-mode-hamiltonian}
+and \eqref{eq:three-mode-equations}. In this case the six modes are
+independent; no restriction $v_j=-u_j$ is imposed.
+Keep the common definitions
+\begin{equation}
+\rho=-\frac13\sum_j u_jv_j,\qquad
+u_jv_j=\gamma_j-\rho,\qquad
+\gamma_j=u_j(0)v_j(0)+\rho(0),\quad \sum_j\gamma_j=0.
+\label{eq:lagrange-rho-gamma}
+\end{equation}
+On $H_3=0$, the scalar equation is
+\begin{equation}
+\rho'^2=\left[a_0+\sum_j a_j(\gamma_j-\rho)\right]^2
+              -4\prod_j(\gamma_j-\rho).
+\label{eq:lagrange-rho-cubic}
+\end{equation}
+With $b_1=\sum_j a_j$, Section~\ref{sec:three-mode-solution} gives
+\begin{equation}
+\rho=\wp(z-z_0)-\frac{b_1^2}{12},\qquad
+\wp(-z_0)=\rho(0)+\frac{b_1^2}{12},\quad
+\wp'(-z_0)=\prod_j u_j(0)-\prod_j v_j(0),
+\label{eq:lagrange-canonical-rho}
+\end{equation}
+using the invariants \eqref{eq:three-mode-invariants}.
+The logarithmic derivatives remain
+\begin{align}
+\frac{d\log u_j}{dz}
+ &=-a_j+\frac{a_0+\sum_k a_k(\gamma_k-\rho)-\rho'}
+                  {2(\gamma_j-\rho)},\notag\\
+\frac{d\log v_j}{dz}
+ &=a_j-\frac{a_0+\sum_k a_k(\gamma_k-\rho)+\rho'}
+                 {2(\gamma_j-\rho)}.
+\label{eq:lagrange-canonical-logs}
+\end{align}
+Introducing the points $h_j=\mu_j-z_0$ of
+\eqref{eq:three-mode-distinguished-points} and integrating with the zeta
+addition identity gives exactly \eqref{eq:three-mode-sigma-solution}.
+The initial modes fix its amplitudes through
+\eqref{eq:three-mode-epsilon-v}--\eqref{eq:three-mode-amplitude-product}.
+We next identify the corresponding factors in the mechanical equations.
+
+\subsection{Mechanical variables and the nutation cubic}
+
+Let $\mathbf S$ be the body angular momentum and $\mathbf R$ the body
+components of the upward vertical unit vector. Put
+$\alpha_1=I_1^{-1}=I_2^{-1}$, $\alpha_3=I_3^{-1}$ and
+$B=mg\ell$. The Euler--Poisson equations are
+\cites[Chap.~II]{Audin1996}[Chap.~VI, section~71]{Whittaker1937}
+\begin{equation}
+\dot{\mathbf S}=\mathbf S\times\boldsymbol\Omega
+                  +B\mathbf R\times\mathbf e_3,\qquad
+\dot{\mathbf R}=\mathbf R\times\boldsymbol\Omega,\qquad
+\boldsymbol\Omega=(\alpha_1S_1,\alpha_1S_2,\alpha_3S_3).
+\label{eq:lagrange-mechanical-equations}
+\end{equation}
+Dots denote derivatives in physical time $t$, and we take $z=t$.
+The conserved quantities are
+\begin{equation}
+\begin{aligned}
+K_0&=\frac{\alpha_1}{2}(S_1^2+S_2^2)
+                   +\frac{\alpha_3}{2}s^2+BR_3,\\
+K_1&=\mathbf S\cdot\mathbf R,\qquad
+\mathbf R^2=1,\qquad S_3=s=S_3(0).
+\end{aligned}
+\label{eq:lagrange-integrals}
+\end{equation}
+Introduce the complex combinations
+\begin{equation}
+T_1=S_1+iS_2,\quad T_2=S_1-iS_2,\qquad
+U_1=R_1-iR_2,\quad U_2=R_1+iR_2,
+\label{eq:lagrange-complex-variables}
+\end{equation}
+and write $q=R_3$. Their products are
+\begin{align}
+T_1T_2&=\frac{2K_0-\alpha_3s^2-2Bq}{\alpha_1},&
+U_1U_2&=1-q^2,\notag\\
+T_1U_1&=K_1-sq+\frac{i\dot q}{\alpha_1},&
+T_2U_2&=K_1-sq-\frac{i\dot q}{\alpha_1}.
+\label{eq:lagrange-products}
+\end{align}
+Multiplying the last two and using the first two gives
+\begin{equation}
+\dot q^2=\alpha_1(1-q^2)(2K_0-\alpha_3s^2-2Bq)
+                    -\alpha_1^2(K_1-sq)^2.
+\label{eq:lagrange-nutation-cubic}
+\end{equation}
+Thus the inclination already lies on a cubic elliptic curve. Set
+\begin{equation}
+d_0=-\frac{\alpha_1(\alpha_1-\alpha_3)s^2}{12}
+                     -\frac{\alpha_1K_0}{6},\qquad
+w=d_0+\frac{\alpha_1B}{2}q.
+\label{eq:lagrange-nutation-shift}
+\end{equation}
+Substitution removes the quadratic term, so
+$\dot w^2=4w^3-g_2w-g_3$ and
+\begin{equation}
+w=\wp(t-t_0),\qquad
+q=\frac{2[\wp(t-t_0)-d_0]}{\alpha_1B}.
+\label{eq:lagrange-nutation-solution}
+\end{equation}
+The initial values of $q$ and $\dot q=\alpha_1(R_1S_2-R_2S_1)$
+fix both $\wp(-t_0)$ and $\wp'(-t_0)$.
+
+\subsection{The mechanical sigma factors}
+
+To reconstruct the transverse components, choose points
+$\bar\mu_j$ with $\wp(\bar\mu_j)=d_j$ and
+$\wp'(\bar\mu_j)=p_j$, where
+\begin{align}
+d_1&=\frac{\alpha_1K_0}{3}
+       -\frac{\alpha_1(\alpha_1+2\alpha_3)s^2}{12},&
+p_1&=\frac{i\alpha_1^2}{4}
+             (\alpha_3s^3-2sK_0+2BK_1),\notag\\
+d_2&=d_0-\frac{\alpha_1B}{2},&
+p_2&=\frac{i\alpha_1^2B}{2}(K_1+s),\notag\\
+d_3&=d_0+\frac{\alpha_1B}{2},&
+p_3&=\frac{i\alpha_1^2B}{2}(K_1-s).
+\label{eq:lagrange-mechanical-points}
+\end{align}
+The last two labels are chosen to match the initial-data chart below.
+Each pair satisfies the Weierstrass cubic obtained from
+\eqref{eq:lagrange-nutation-cubic}. Define also
+\begin{equation}
+\lambda_1=is(\alpha_1/2-\alpha_3),\qquad
+\lambda_2=\lambda_3=is(\alpha_3-\alpha_1)/2.
+\label{eq:lagrange-rates}
+\end{equation}
+Equations \eqref{eq:lagrange-mechanical-equations} give
+\begin{align}
+\dot T_1&=i(\alpha_1-\alpha_3)sT_1-iBU_2,&
+\dot T_2&=-i(\alpha_1-\alpha_3)sT_2+iBU_1,\notag\\
+\dot U_1&=i\alpha_3sU_1-i\alpha_1qT_2,&
+\dot U_2&=-i\alpha_3sU_2+i\alpha_1qT_1.
+\label{eq:lagrange-transverse-equations}
+\end{align}
+Divide by the component being differentiated and use the product relations
+\eqref{eq:lagrange-products}. Partial fractions, with $X=t-t_0$, give
+\begin{align}
+\frac{\dot T_1}{T_1}
+ &=\lambda_1+\frac{\wp'(X)+p_1}{2[\wp(X)-d_1]},&
+\frac{\dot T_2}{T_2}
+ &=-\lambda_1+\frac{\wp'(X)-p_1}{2[\wp(X)-d_1]},\notag\\
+\frac{\dot U_1}{U_1}
+ &=\lambda_2+\lambda_3+
+     \sum_{j=2}^3\frac{\wp'(X)+p_j}{2[\wp(X)-d_j]},&
+\frac{\dot U_2}{U_2}
+ &=-\lambda_2-\lambda_3+
+     \sum_{j=2}^3\frac{\wp'(X)-p_j}{2[\wp(X)-d_j]}.
+\label{eq:lagrange-mechanical-logs}
+\end{align}
+These are the same fractions that occur in the canonical logarithmic
+equations. The zeta addition identity integrates them through
+\begin{equation}
+\Phi_j^\pm(t)=\frac{\sigma(t-t_0\pm\bar\mu_j)}
+ {\sigma(t-t_0)\sigma(\bar\mu_j)}e^{\mp t\zeta(\bar\mu_j)},\qquad
+\frac{d\log\Phi_j^\pm}{dt}
+ =\frac{\wp'(X)\mp p_j}{2[\wp(X)-d_j]}.
+\label{eq:lagrange-phi}
+\end{equation}
+Since $\Phi_j^-\Phi_j^+=d_j-\wp(X)$, the two paired products
+in \eqref{eq:lagrange-products} fix the prefactors:
+\begin{equation}
+\boxed{\begin{aligned}
+T_1&=\frac{2\xi_2}{\alpha_1}e^{\lambda_1t}\Phi_1^-,&
+T_2&=\frac{2}{\alpha_1\xi_2}e^{-\lambda_1t}\Phi_1^+,\\
+U_1&=\frac{2i\xi_4}{\alpha_1B}
+           e^{(\lambda_2+\lambda_3)t}\Phi_2^-\Phi_3^-,&
+U_2&=\frac{2i}{\alpha_1B\xi_4}
+           e^{-(\lambda_2+\lambda_3)t}\Phi_2^+\Phi_3^+.
+\end{aligned}}
+\label{eq:lagrange-transverse-sigma}
+\end{equation}
+The mixed products $T_1U_1$ and $T_2U_2$ impose the compatibility condition
+\begin{equation}
+\xi_2\xi_4=\exp\left[t_0\left(\frac{i\alpha_1s}{2}
+                              -\sum_j\zeta(\bar\mu_j)\right)\right].
+\label{eq:lagrange-amplitude-product}
+\end{equation}
+This follows by comparing the leading cubic poles at $t=t_0$.
+The points satisfy $\sum_j\bar\mu_j=0$ modulo the period lattice;
+their representatives and the exponential constants are chosen together.
+
+\subsection{Identification with the canonical solution}
+
+Write
+\begin{equation}
+u_j=\iota_je^{\lambda_jt}\Phi_j^-,\qquad
+v_j=\iota_j^{-1}e^{-\lambda_jt}\Phi_j^+.
+\label{eq:lagrange-canonical-phi}
+\end{equation}
+These coincide with the canonical sigma solution
+\eqref{eq:three-mode-sigma-solution} under
+\begin{equation}
+z=t,\qquad z_0=t_0,\qquad
+\mu_j=z_0-\bar\mu_j,\qquad \epsilon_j=-\iota_j.
+\label{eq:lagrange-sigma-identification}
+\end{equation}
+Matching the exponential rates requires $-a_j+b_1/2=\lambda_j$,
+which fixes the hierarchy coefficients:
+\begin{equation}
+\boxed{a_1=-i(\alpha_1-\alpha_3)s,\qquad
+a_2=a_3=-\frac i2\alpha_3s,\qquad b_1=-i\alpha_1s.}
+\label{eq:lagrange-canonical-coefficients}
+\end{equation}
+In particular $h_j=-\bar\mu_j$, so
+$\gamma_j=d_j-b_1^2/12$ and $\wp'(h_j)=-p_j$.
+The scalar coordinates are related by
+$w=\rho+b_1^2/12$. Substitution into
+\eqref{eq:lagrange-rho-cubic} gives the same Weierstrass equation as
+\eqref{eq:lagrange-nutation-cubic}, with no change of time.
+
+Choose $\iota_1=\xi_2$ and $\iota_2\iota_3=\xi_4$.
+Substituting \eqref{eq:lagrange-canonical-phi} into
+\eqref{eq:lagrange-transverse-sigma} and recovering real components gives
+\begin{equation}
+\boxed{\begin{aligned}
+S_1&=\frac{u_1+v_1}{\alpha_1},&
+S_2&=\frac{i(v_1-u_1)}{\alpha_1},& S_3&=s,\\
+R_1&=\frac{i(u_2u_3+v_2v_3)}{\alpha_1B},&
+R_2&=\frac{v_2v_3-u_2u_3}{\alpha_1B},\\
+R_3&=-\frac{u_2v_2+u_3v_3}{\alpha_1B}.
+\end{aligned}}
+\label{eq:lagrange-projection}
+\end{equation}
+For example, $u_2v_2+u_3v_3=d_2+d_3-2w=2d_0-2w$,
+so the last expression is precisely the nutation solution
+\eqref{eq:lagrange-nutation-solution}. Differentiating the projection
+using Hamilton's equations recovers all six Euler--Poisson equations.
+
+The unit-vector constraint follows from
+\begin{equation}
+\mathbf R^2=\frac{(u_2v_2-u_3v_3)^2}{(\alpha_1B)^2}.
+\label{eq:lagrange-unit-constraint}
+\end{equation}
+Take the conserved branch $u_2v_2-u_3v_3=-\alpha_1B$.
+For initial top data with $\mathbf R(0)^2=1$, a convenient local lift is
+\begin{equation}
+\begin{aligned}
+u_1(0)&=\frac{\alpha_1}{2}[S_1(0)+iS_2(0)],&
+v_1(0)&=\frac{\alpha_1}{2}[S_1(0)-iS_2(0)],\\
+u_2(0)&=-\frac{\alpha_1B}{2}[iR_1(0)+R_2(0)],&
+v_2(0)&=\frac{R_3(0)+1}{iR_1(0)+R_2(0)},\\
+u_3(0)&=1,&v_3(0)&=\frac{\alpha_1B}{2}[1-R_3(0)].
+\end{aligned}
+\label{eq:lagrange-initial-lift}
+\end{equation}
+Finally choose $a_0=\prod_j u_j(0)+\prod_j v_j(0)
+-\sum_j a_ju_j(0)v_j(0)$ and compute $\rho(0),\gamma_j$.
+The value $u_3(0)=1$ fixes a free mode normalisation; $u_3$ still evolves.
+This chart requires $\alpha_1B\ne0$ and $iR_1(0)+R_2(0)\ne0$.
+Other charts or limits handle vanishing denominators and degenerate curves.
+
+\subsection{Numerical illustration}
+
+\input{figures/lagrange-validation}
+Take $\alpha_1=0.62$, $\alpha_3=0.83$, $B=0.67$ and
+\begin{equation}
+\mathbf S(0)=(3.234,1.34,4.14),\qquad
+\mathbf R(0)=(0.7,0.5,\sqrt{0.26}).
+\label{eq:lagrange-numerical-data}
+\end{equation}
+Figure~\ref{fig:lagrange} compares the sigma solution with independent
+integration of the mechanical and canonical equations. Over the plotted
+grid, the projected canonical sigma solution and the mechanical sigma
+solution differ by at most $\LagrangeProjectionError$.
+Their maximum difference from Euler--Poisson integration is
+$\LagrangeIntegrationError$. The elliptic evaluations use 50-digit
+arithmetic; the companion notebook also verifies the projected equations
+and agreement of the two pairs of elliptic invariants symbolically.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/lagrange.pdf}
+\caption{Lagrange-top motion for \eqref{eq:lagrange-numerical-data} on
+$0\le t\le|8\omega_1|$. Black lines give sigma solutions, with solid,
+dashed and dotted styles for successive components; circles, squares
+and triangles show independent integration. The constant $S_3=4.14$
+is omitted. The lower panels compare canonical-mode magnitudes and
+the maximum absolute integration discrepancies. There are 201 analytic
+samples, 20 markers per curve and 8000 fourth-order Runge--Kutta steps.}
+\label{fig:lagrange}
+\end{figure}

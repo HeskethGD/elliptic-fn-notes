@@ -1,0 +1,194 @@
+\section{Dixon elliptic functions}
+\label{sec:dixon}
+
+Dixon studied the elliptic functions associated with the cubic
+$u^3+v^3-3\alpha uv=1$ in 1890 \cite{Dixon1890}.
+For $\alpha=0$ the functions parametrise the Fermat cubic
+$u^3+v^3=1$, much as sine and cosine parametrise a circle.
+The parameter $\alpha$ retains the more general cubic family.
+Within the Hamiltonian hierarchy these functions arise by identifying
+three equal modes. Their sigma solution is distinguished by a
+third-period point, complementing the half-period points of the Jacobi
+and Euler reductions.
+
+\subsection{The equal-mode member of the hierarchy}
+
+In \eqref{eq:hierarchy-hamiltonian}, take $N=3$, $\beta_j=1$,
+$c=1$, $a_j=\alpha$, $a_{j,k}=0$ and $a_0=p$. Then
+\begin{equation}
+H_3=u_1u_2u_3+v_1v_2v_3-\alpha\sum_j u_jv_j-p.
+\label{eq:dixon-three-mode-hamiltonian}
+\end{equation}
+Equal initial modes select the invariant family
+$u_1=u_2=u_3=u$, $v_1=v_2=v_3=v$. Deriving the six Hamiltonian
+equations before imposing this restriction gives
+\begin{equation}
+u'=v^2-\alpha u,\qquad v'=\alpha v-u^2,\qquad
+u^3+v^3-3\alpha uv=p.
+\label{eq:dixon-equations}
+\end{equation}
+The last relation is $H_3=0$ and is conserved by the two equations.
+An equivalent one-pair member has $N=1$, $\beta_1=3$, $c=1/3$,
+$a_1=\alpha$, $a_{1,1}=0$, $a_0=p/3$, with
+\begin{equation}
+H_1=\frac{u^3+v^3-p}{3}-\alpha uv.
+\label{eq:dixon-one-pair-hamiltonian}
+\end{equation}
+The restricted three-mode Hamiltonian is $3H_1$; the factor $1/3$
+in the one-pair form preserves the same independent variable $z$.
+We retain the three-mode coordinate $\rho$ below.
+
+The initial values $(u,v)(0)=(0,1)$ fix $p=1$. With these data
+write $u=\mathrm{sm}(z;\alpha)$, $v=\mathrm{cm}(z;\alpha)$;
+the classical Dixon functions are the case $\alpha=0$.
+
+\subsection{The scalar coordinate and the third-period point}
+
+The definitions \eqref{eq:three-mode-rho-definition} and
+\eqref{eq:three-mode-rho-gamma} simplify to
+\begin{equation}
+\rho=-uv,\qquad \gamma_1=\gamma_2=\gamma_3=0,\qquad
+\rho'=u^3-v^3,\qquad b_1=3\alpha.
+\label{eq:dixon-rho-gamma}
+\end{equation}
+Consequently the common scalar cubic becomes
+\begin{equation}
+\rho'^2=(p-3\alpha\rho)^2+4\rho^3.
+\label{eq:dixon-rho-cubic}
+\end{equation}
+Put $d=3\alpha^2/4$ and $w=\rho+d$. Then
+\begin{align}
+w'^2&=4w^3-g_2w-g_3,\notag\\
+g_2&=\frac{27}{4}\alpha^4+6\alpha p,\qquad
+g_3=-\frac{27}{8}\alpha^6-\frac92\alpha^3p-p^2.
+\label{eq:dixon-invariants}
+\end{align}
+Thus $\rho=\wp(z-z_0)-d$ and $uv=d-\wp(z-z_0)$, where
+\begin{equation}
+\wp(-z_0)=d-u(0)v(0),\qquad
+\wp'(-z_0)=u(0)^3-v(0)^3.
+\label{eq:dixon-initial-point}
+\end{equation}
+All elliptic functions in this section use \eqref{eq:dixon-invariants}.
+
+The three distinguished points of
+\eqref{eq:three-mode-distinguished-points} now coincide. Denote their
+common representative by $\xi$:
+\begin{equation}
+\wp(\xi)=d,\qquad \wp'(\xi)=p.
+\label{eq:dixon-distinguished-point}
+\end{equation}
+For $p\ne0$, the elliptic equation gives
+$\wp''(\xi)=6d^2-g_2/2=-3\alpha p$. The duplication identity then yields
+\begin{equation}
+\wp(2\xi)=-2d+\frac14
+                 \left(\frac{\wp''(\xi)}{\wp'(\xi)}\right)^2=d,
+\qquad \wp'(2\xi)=-p.
+\label{eq:dixon-duplication}
+\end{equation}
+Hence $2\xi$ represents $-\xi$ on the elliptic curve, so $3\xi$ is a
+period. This is the geometric simplification associated with equal modes.
+The curve is nonsingular when
+$g_2^3-27g_3^2=-27p^3(p+\alpha^3)\ne0$.
+
+\subsection{Logarithmic derivatives and sigma normalisation}
+
+With $Z=z-z_0$, substitute \eqref{eq:dixon-rho-gamma} into
+\eqref{eq:three-mode-logarithmic-rho}. The resulting equations are
+\begin{align}
+\frac{u'}u&=\frac\alpha2+
+       \frac{\wp'(Z)-p}{2[\wp(Z)-d]},\notag\\
+\frac{v'}v&=-\frac\alpha2+
+       \frac{\wp'(Z)+p}{2[\wp(Z)-d]}.
+\label{eq:dixon-logarithmic-equations}
+\end{align}
+Using the zeta addition identity and writing
+$\kappa=\alpha/2-\zeta(\xi)$ gives
+\begin{equation}
+\begin{aligned}
+u(z)&=\epsilon\frac{\sigma(Z+\xi)}{\sigma(Z)\sigma(\xi)}
+                         e^{\kappa z},\\
+v(z)&=\frac1\epsilon\frac{\sigma(Z-\xi)}{\sigma(Z)\sigma(\xi)}
+                         e^{-\kappa z}.
+\end{aligned}
+\label{eq:dixon-canonical-sigma}
+\end{equation}
+These are the equal-mode specialisation of
+\eqref{eq:three-mode-sigma-solution}; their product is
+$\wp(\xi)-\wp(Z)$ by \eqref{eq:sigma-product}.
+
+Now take the Dixon initial values, so $p=1$.
+Equation \eqref{eq:dixon-initial-point} permits $z_0=\xi$, since
+$\wp(-\xi)=d$ and $\wp'(-\xi)=-1$. The zero initial value of $u$
+is normalised through $u'(0)=1$. Differentiating its sigma factor at
+zero gives $-1/\sigma(\xi)^2$, hence
+$\epsilon=-\sigma(\xi)^2$. Therefore
+\begin{equation}
+u=-\frac{\sigma(\xi)\sigma(z)}{\sigma(z-\xi)}e^{\kappa z},\qquad
+v=-\frac{\sigma(z-2\xi)}{\sigma(\xi)^3\sigma(z-\xi)}e^{-\kappa z}.
+\label{eq:dixon-normalised-sigma}
+\end{equation}
+The second initial value follows from the sigma doubling identity:
+$\wp'(\xi)=-\sigma(2\xi)/\sigma(\xi)^4=1$ implies $v(0)=1$.
+Thus the constants are fixed by the coupled initial-value system,
+including the initial zero, without dividing by $u(0)$.
+
+\subsection{Using the third-period relation}
+
+Write $3\xi=2n\omega_1+2l\omega_3$ and
+$E=n\zeta(\omega_1)+l\zeta(\omega_3)$, with integers $n,l$.
+Zeta duplication and quasi-periodicity give
+\begin{equation}
+\zeta(2\xi)=2\zeta(\xi)-\frac32\alpha
+           =-\zeta(\xi)+2E,\qquad \kappa=-\frac23E.
+\label{eq:dixon-zeta-period}
+\end{equation}
+Since $z-2\xi=(z+\xi)-3\xi$, sigma quasi-periodicity converts the
+second numerator in \eqref{eq:dixon-normalised-sigma} into a constant
+times $\sigma(z+\xi)e^{3\kappa z}$. Fixing the constant by $v(0)=1$
+gives the compact formulas
+\begin{equation}
+\boxed{\begin{aligned}
+\mathrm{sm}(z;\alpha)&=-\frac{\sigma(\xi)\sigma(z)}{\sigma(z-\xi)}
+                              e^{\kappa z},\\
+\mathrm{cm}(z;\alpha)&=-\frac{\sigma(z+\xi)}{\sigma(z-\xi)}
+                              e^{2\kappa z}.
+\end{aligned}}
+\label{eq:dixon-compact-sigma}
+\end{equation}
+Their cubic identity is
+\begin{equation}
+\mathrm{sm}^3+\mathrm{cm}^3
+       -3\alpha\,\mathrm{sm}\,\mathrm{cm}=1.
+\label{eq:dixon-cubic-identity}
+\end{equation}
+At $\alpha=0$, the invariants are $g_2=0$, $g_3=-1$ and this is
+the Fermat cubic. The formulas use compatible representatives of $\xi$
+and the periods; zeros of $\sigma(z-\xi)$ are handled as poles or by
+local limits. Singular curves require the corresponding degenerations.
+
+\subsection{Numerical illustration}
+
+\input{figures/dixon-validation}
+Take $\alpha=0.4$ and $(u,v)(0)=(0,1)$.
+Figure~\ref{fig:dixon} compares \eqref{eq:dixon-compact-sigma} with
+independent integration of \eqref{eq:dixon-equations}. Their maximum
+componentwise difference on the plotted grid is $\DixonIntegrationError$.
+The compact $\mathrm{cm}$ ratio agrees with the unsimplified canonical
+expression \eqref{eq:dixon-normalised-sigma} to within
+$\DixonRatioError$, and the maximum error in
+\eqref{eq:dixon-cubic-identity} is $\DixonCubicError$.
+The elliptic evaluations use 50-digit arithmetic. The companion notebook
+also checks the third-period point, logarithmic equations and independent
+integration of all six canonical modes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/dixon.pdf}
+\caption{Dixon functions for $\alpha=0.4$ on $0\le z\le|2\omega_1|$.
+Solid and dashed lines show the sigma solutions for $\mathrm{sm}$ and
+$\mathrm{cm}$; circles and squares show independent numerical integration.
+The curves use 201 analytic samples and 20 markers per function; the
+integration uses 8000 fourth-order Runge--Kutta steps.}
+\label{fig:dixon}
+\end{figure}

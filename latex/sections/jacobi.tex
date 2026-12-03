@@ -1,0 +1,204 @@
+\section{Jacobi elliptic functions}
+\label{sec:jacobi}
+
+Jacobi elliptic functions extend the familiar sine and cosine to the
+inversion of elliptic integrals. Their development includes Jacobi's
+work of 1827; the notation $\mathrm{sn},\mathrm{cn},\mathrm{dn}$ was
+introduced by Gudermann in 1838 \cite[\S22.1]{DLMF}.
+They provide a natural language for nonlinear oscillations and rigid-body
+motion. Here they also give a first example of how the hierarchy's
+general sigma solution simplifies when its distinguished points are
+half-periods.
+
+\subsection{The invariant family and its scalar solution}
+
+In the three-mode system \eqref{eq:three-mode-equations}, set $a_j=0$
+and choose $v_j(0)=-u_j(0)$. On $v_j=-u_j$ the derivatives of
+$u_j+v_j$ vanish, so the restriction is preserved. The two cubic
+products cancel, and $H_3=0$ fixes $a_0=0$. Thus
+\begin{equation}
+u_1'=u_2u_3,\qquad u_2'=u_3u_1,\qquad u_3'=u_1u_2,
+\qquad v_j=-u_j.
+\label{eq:jacobi-reduced-modes}
+\end{equation}
+Take $0<m<1$ and the initial modes
+\begin{equation}
+(u_1,u_2,u_3)(0)=(0,i\sqrt m,i).
+\label{eq:jacobi-initial-modes}
+\end{equation}
+We use the Jacobi parameter $m$, rather than the modulus $\sqrt m$.
+
+Retain the coordinate \eqref{eq:three-mode-rho-definition} and constants
+\eqref{eq:three-mode-rho-gamma}. Since $u_jv_j=-u_j^2$,
+\begin{align}
+\rho&=\frac13\sum_j u_j^2,& \rho(0)&=-\frac{1+m}{3},\notag\\
+\gamma_1&=-\frac{1+m}{3},&
+\gamma_2&=\frac{2m-1}{3},&
+\gamma_3&=\frac{2-m}{3}.
+\label{eq:jacobi-rho-gamma}
+\end{align}
+In particular, $u_j^2=\rho-\gamma_j$ and
+$\rho'=2u_1u_2u_3$. The scalar equation
+\eqref{eq:three-mode-scalar-cubic} becomes
+\begin{equation}
+\rho'^2=4\prod_{j=1}^3(\rho-\gamma_j)
+       =4\rho^3-g_2\rho-g_3,
+\label{eq:jacobi-rho-cubic}
+\end{equation}
+with
+\begin{equation}
+g_2=\frac43(m^2-m+1),\qquad
+g_3=\frac4{27}(m-2)(m+1)(2m-1).
+\label{eq:jacobi-invariants}
+\end{equation}
+Here $b_1=0$, so the common scalar solution is simply
+$\rho(z)=\wp(z-z_0)$. For the standard ordering of the three real
+roots, $\gamma_1=e_3$, $\gamma_2=e_2$, $\gamma_3=e_1$.
+Their difference $e_1-e_3=1$ fixes the scale of the half-periods as
+\begin{equation}
+\omega_1=K(m),\qquad \omega_3=iK(1-m),\qquad
+K(m)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-m\sin^2\theta}}.
+\label{eq:jacobi-half-periods}
+\end{equation}
+These period relations are the usual Jacobi--Weierstrass
+normalisation \cite[\S23.6(ii)]{DLMF}. The initial point satisfies
+$\wp(-z_0)=e_3$ and $\wp'(-z_0)=0$, allowing the choice
+\begin{equation}
+z_0=\omega_3,\qquad \rho(z)=\wp(z-\omega_3).
+\label{eq:jacobi-rho-solution}
+\end{equation}
+
+\subsection{The half-period sigma factors}
+
+For these parameters, the logarithmic equations
+\eqref{eq:three-mode-logarithmic-rho} reduce to
+\begin{equation}
+\frac{d\log u_j}{dz}
+ =\frac{d\log v_j}{dz}
+ =-\frac{\rho'}{2(\gamma_j-\rho)}.
+\label{eq:jacobi-logarithmic-rho}
+\end{equation}
+The distinguished points $h_j=\mu_j-z_0$ of
+\eqref{eq:three-mode-distinguished-points} satisfy
+$\wp(h_j)=\gamma_j$ and $\wp'(h_j)=0$. A convenient set of
+representatives is
+\begin{equation}
+h_1=\omega_3,\qquad
+h_2=\omega_1+\omega_3,\qquad h_3=\omega_1.
+\label{eq:jacobi-distinguished-points}
+\end{equation}
+Substitute \eqref{eq:jacobi-rho-solution} into
+\eqref{eq:jacobi-logarithmic-rho} and use
+\eqref{eq:zeta-addition}:
+\begin{equation}
+\frac{d\log u_j}{dz}
+ =\frac{\wp'(z-z_0)}{2[\wp(z-z_0)-\wp(h_j)]}
+ =\zeta(z-z_0+h_j)-\zeta(z-z_0)-\zeta(h_j).
+\label{eq:jacobi-logarithmic-zeta}
+\end{equation}
+The sigma solution is therefore the half-period specialisation of
+\eqref{eq:three-mode-sigma-solution}:
+\begin{align}
+F_j(z)&=\frac{\sigma(z-z_0+h_j)}{\sigma(z-z_0)\sigma(h_j)}
+                     e^{-z\zeta(h_j)},\notag\\
+u_j(z)&=\epsilon_jF_j(z),\qquad v_j(z)=-u_j(z).
+\label{eq:jacobi-mode-sigma}
+\end{align}
+For $j=2,3$, set $\epsilon_j=u_j(0)/F_j(0)$.
+The first mode has $F_1(0)=u_1(0)=0$, so its initial slope is used
+instead. Equations \eqref{eq:jacobi-reduced-modes} and
+\eqref{eq:jacobi-initial-modes} give $u_1'(0)=-\sqrt m$, while
+\begin{equation}
+F_1'(0)=-\frac{1}{\sigma(\omega_3)^2},\qquad
+\epsilon_1=\sqrt m\,\sigma(\omega_3)^2.
+\label{eq:jacobi-zero-mode-normalisation}
+\end{equation}
+Thus the initial zero is handled without dividing by a vanishing mode.
+The constants are fixed by the coupled equations and their initial data,
+including the product condition \eqref{eq:three-mode-amplitude-product}.
+
+\subsection{Identification with the Jacobi functions}
+
+Define
+\begin{equation}
+s=-\frac{u_1}{\sqrt m},\qquad
+c=-\frac{iu_2}{\sqrt m},\qquad d=-iu_3.
+\label{eq:jacobi-projection}
+\end{equation}
+Substituting \eqref{eq:jacobi-reduced-modes} gives
+\begin{equation}
+s'=cd,\qquad c'=-sd,\qquad d'=-msc,
+\qquad (s,c,d)(0)=(0,1,1).
+\label{eq:jacobi-initial-value-system}
+\end{equation}
+These are the standard differential equations and initial values for
+$\mathrm{sn},\mathrm{cn},\mathrm{dn}$
+\cite[\S22.13(i)]{DLMF}, expressed using $m=k^2$. Consequently
+\begin{equation}
+u_1=-\sqrt m\,\mathrm{sn}(z,m),\qquad
+u_2=i\sqrt m\,\mathrm{cn}(z,m),\qquad
+u_3=i\,\mathrm{dn}(z,m).
+\label{eq:jacobi-canonical-modes}
+\end{equation}
+The sign of $u_1$ is fixed by $u_1'(0)=-\sqrt m$ and
+$\mathrm{sn}'(0,m)=1$. The powers
+$u_j^2=\rho-\gamma_j$ also give
+\begin{equation}
+\mathrm{sn}^2(z,m)+\mathrm{cn}^2(z,m)=1,\qquad
+m\,\mathrm{sn}^2(z,m)+\mathrm{dn}^2(z,m)=1.
+\label{eq:jacobi-square-identities}
+\end{equation}
+
+Write $\eta_j=\zeta(\omega_j)$. Applying
+\eqref{eq:sigma-quasiperiodicity} to the factors in
+\eqref{eq:jacobi-mode-sigma}, and using
+$\zeta(\omega_1+\omega_3)=\eta_1+\eta_3$, gives the explicit ratios
+\begin{equation}
+\boxed{\begin{aligned}
+\mathrm{sn}(z,m)
+ &=-\frac{\sigma(\omega_3)\sigma(z)}{\sigma(z-\omega_3)}
+       e^{-z\eta_3},\\
+\mathrm{cn}(z,m)
+ &=\frac{\sigma(\omega_3)\sigma(z-\omega_1)}
+         {\sigma(\omega_1)\sigma(z-\omega_3)}
+       e^{z(\eta_1-\eta_3)},\\
+\mathrm{dn}(z,m)
+ &=\frac{\sigma(\omega_3)\sigma(z-\omega_1-\omega_3)}
+         {\sigma(\omega_1+\omega_3)\sigma(z-\omega_3)}
+       e^{z\eta_1}.
+\end{aligned}}
+\label{eq:jacobi-sigma-ratios}
+\end{equation}
+For classical treatments of these relations between Jacobi functions and
+Weierstrass sigma functions, see Daniels \cite{Daniels1883,Daniels1884}.
+For example, the first ratio follows directly from $h_1=z_0=\omega_3$
+and \eqref{eq:jacobi-zero-mode-normalisation}. For the second and third,
+shift their sigma numerators by $2\omega_1$ and use the corresponding
+initial value to fix the constant. The common denominator is nonzero
+on the real axis for $0<m<1$. The cases $m=0,1$ are obtained by limits.
+
+\subsection{Numerical illustration}
+
+\input{figures/jacobi-validation}
+Figure~\ref{fig:jacobi} uses $m=0.2$ and the initial modes
+\eqref{eq:jacobi-initial-modes}. The projected canonical sigma solution
+is compared with independent evaluations of the Jacobi functions. On
+the plotted sample grid the maximum difference is
+$\JacobiNativeError$. Independent integration of
+\eqref{eq:jacobi-initial-value-system} gives a maximum difference
+$\JacobiIntegrationError$. The analytic evaluations use 50-digit
+arithmetic; the latter comparison also includes numerical integration
+error. The companion notebook checks the six canonical equations and
+the squared-function identities as well.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/jacobi.pdf}
+\caption{Jacobi functions for $m=0.2$ on $0\le z\le4K(m)$.
+Black lines are the sigma solutions projected from the $u_j$ modes;
+grey lines give the equivalent projection from $v_j=-u_j$.
+Circles, squares and triangles are independent evaluations of
+$\mathrm{sn},\mathrm{cn},\mathrm{dn}$, respectively. The analytic
+curves use 201 samples, with 20 markers per function.}
+\label{fig:jacobi}
+\end{figure}

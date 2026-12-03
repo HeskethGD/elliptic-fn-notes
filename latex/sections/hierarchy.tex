@@ -1,0 +1,171 @@
+\section{The Hamiltonian hierarchy}
+\label{sec:hierarchy}
+
+\subsection{Canonical variables and equations}
+
+Let $u_j(z),v_j(z)$, $j=1,\ldots,N$, be complex canonical pairs, and write
+$x_j=u_jv_j$. We call $u_j,v_j$ modes and $x_j$ a modal power. The two
+members of a canonical pair are independent variables: $v_j$ denotes the
+Hamiltonian conjugate of $u_j$, rather than its complex conjugate. A
+relation such as $v_j=\overline{u_j}$ is imposed only when it is appropriate
+to a particular real solution.
+
+For positive integer weights $\beta_j$ and constant complex coefficients,
+consider
+\begin{equation}
+\boxed{\begin{aligned}
+H(\boldsymbol u,\boldsymbol v)
+  ={}&c\left(\prod_{m=1}^N u_m^{\beta_m}
+             +\prod_{m=1}^N v_m^{\beta_m}\right)-a_0
+       -\sum_{j=1}^N a_j u_jv_j\\
+     &-\frac12\sum_{j,k=1}^N a_{j,k}u_jv_ju_kv_k,
+       \qquad a_{j,k}=a_{k,j}.
+\end{aligned}}
+\label{eq:hierarchy-hamiltonian}
+\end{equation}
+Hamilton's equations use the convention
+\begin{equation}
+u_j'=\frac{\partial H}{\partial v_j},\qquad
+v_j'=-\frac{\partial H}{\partial u_j},
+\label{eq:hamilton-convention}
+\end{equation}
+where a prime denotes differentiation with respect to $z$. Explicitly,
+\begin{align}
+u_j'&=-\left(a_j+\sum_{k=1}^N a_{j,k}x_k\right)u_j
+       +c\beta_j v_j^{\beta_j-1}
+          \prod_{\substack{m=1\\m\ne j}}^N v_m^{\beta_m},
+\notag\\
+v_j'&=\left(a_j+\sum_{k=1}^N a_{j,k}x_k\right)v_j
+       -c\beta_j u_j^{\beta_j-1}
+          \prod_{\substack{m=1\\m\ne j}}^N u_m^{\beta_m}.
+\label{eq:hierarchy-equations}
+\end{align}
+The product over an empty index set is one. These polynomial expressions
+are valid at zero modes, including the initial zero of the Jacobi sine.
+
+\subsection{Energy and restrictions on the modes}
+
+The Hamiltonian is conserved. We derive
+\eqref{eq:hierarchy-equations} before restricting to the level $H=0$.
+This convention selects the additive constant
+\begin{align}
+a_0={}&c\left(\prod_m u_m(0)^{\beta_m}
+                   +\prod_m v_m(0)^{\beta_m}\right)
+       -\sum_j a_jx_j(0)
+\notag\\[-2pt]
+&\hspace{12mm}-\frac12\sum_{j,k}a_{j,k}x_j(0)x_k(0).
+\label{eq:energy-offset}
+\end{align}
+Changing $a_0$ does not change the vector field, so an arbitrary conserved
+energy value can be absorbed into this offset. In particular, $H=0$ does
+not require either interaction product to vanish.
+
+An initial-data restriction, such as proportional or equal modes, must
+be preserved by the differential equations. Once this has been checked,
+the restriction defines an invariant family of solutions. A projection
+then expresses the variables of a target system in terms of these modes.
+Such a projection need not be an invertible canonical coordinate change.
+We specify the initial-data map and independent variable in each case;
+the examples below use $z$ directly, with $z=t$ for the tops.
+
+Equal-mode reductions also require attention to the Hamiltonian
+normalisation. If $M$ pairs are identified as $u_j=u$, $v_j=v$, the
+equations are first derived for the $M$ independent pairs and then
+restricted. If their restricted Hamiltonian is $M H_1(u,v)$, the
+one-pair Hamiltonian generating the same motion in $z$ is $H_1$.
+Differentiating the restricted expression as a one-pair Hamiltonian
+without this factor would multiply the vector field by $M$.
+
+\subsection{Conserved power differences}
+
+Multiplying the two mode equations by $v_j$ and $u_j$ respectively gives
+\begin{equation}
+x_j'=c\beta_j\left(\prod_m v_m^{\beta_m}
+                         -\prod_m u_m^{\beta_m}\right).
+\label{eq:modal-power-equation}
+\end{equation}
+Thus the linear and quadratic power terms cancel from $x_j'$, and
+\begin{equation}
+\beta_k x_j-\beta_j x_k=\text{constant}.
+\label{eq:power-differences}
+\end{equation}
+These constants reduce the modal powers to one scalar variable. For
+example, when $N=3$, $\beta_j=1$ and $v_j=-u_j$, they become the
+conserved differences $u_j^2-u_k^2$ used in the Jacobi, Euler and Duffing
+constructions. Elliptic solutions arise when the resulting scalar
+equation has a cubic or quartic polynomial on its right-hand side;
+repeated-root cases require the corresponding limiting solutions.
+
+Define that scalar variable as the negative total modal power divided by
+the sum of the weights,
+\begin{equation}
+\rho=-\frac{\sum_j u_jv_j}{\sum_j\beta_j}.
+\label{eq:hierarchy-rho-definition}
+\end{equation}
+Equation~\eqref{eq:modal-power-equation} then gives
+\begin{equation}
+\rho'=c\left(\prod_m u_m^{\beta_m}-\prod_m v_m^{\beta_m}\right),
+\qquad (u_jv_j)'=-\beta_j\rho'.
+\label{eq:hierarchy-rho-derivative}
+\end{equation}
+Consequently the conserved powers take the form
+\begin{equation}
+u_jv_j=\gamma_j-\beta_j\rho,\qquad
+\gamma_j=u_j(0)v_j(0)+\beta_j\rho(0),\qquad
+\sum_j\gamma_j=0.
+\label{eq:hierarchy-rho-gamma}
+\end{equation}
+This coordinate and these constants will be retained in the scalar
+reduction and reconstruction of the modes.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.18\textwidth}Y@{}}
+\toprule
+System & Modes and weights & Specialisation and map\\
+\midrule
+Jacobi functions
+& $N=3$, $\beta_j=1$
+& $a_j=a_{j,k}=0$, $v_j=-u_j$; choose initial amplitudes and rescale to
+  $\mathrm{sn},\mathrm{cn},\mathrm{dn}$.\\
+Euler top
+& $N=3$, $\beta_j=1$
+& The same proportional-mode family; a constant scaling gives the body
+  angular momentum.\\
+Duffing oscillator
+& $N=3$, $\beta_j=1$
+& The same family with a fixed power-difference combination; displacement
+  is proportional to one mode and velocity to a product of two.\\
+Lagrange top
+& $N=3$, $\beta_j=1$
+& $a_{j,k}=0$; choose the $a_j$ and initial data to project the modes to
+  angular momentum and the vertical unit vector.\\
+Dixon functions
+& $N=1$, $\beta_1=3$
+& $a_{1,1}=0$, with the linear term retained; equivalently, identify three
+  modes of a system with $\beta_j=1$.\\
+Lemniscate
+& $N=1$, $\beta_1=4$
+& Retain linear and quadratic power terms; equivalently, identify four
+  modes. Set $u=\mathrm{cl}+i\,\mathrm{sl}$,
+  $v=\mathrm{cl}-i\,\mathrm{sl}$.\\
+\bottomrule
+\end{tabularx}
+\caption{The examples and their positions in the hierarchy. The coupling,
+remaining coefficients and initial conditions are fixed in the individual
+derivations. Weighted one-pair forms use the Hamiltonian normalisation
+described above.}
+\label{tab:hierarchy}
+\end{table}
+
+The elliptic constructions are local: square roots, logarithms and inverse
+elliptic functions are taken on compatible branches, and displayed ratios
+are used where their denominators are nonzero. Initial zeros are handled
+by regular formulas or limits. We reserve $\beta_j$ for the hierarchy
+weights throughout. In the Lagrange-top example, the gravity coefficient
+will be denoted by $B=mg\ell$.
+
+\FloatBarrier
+\input{sections/optical-context}

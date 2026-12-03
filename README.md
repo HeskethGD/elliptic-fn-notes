@@ -2,6 +2,9 @@
 
 LaTeX and code for notes on elliptic function systems.
 
+The combined manuscript starts at [latex/main.tex](latex/main.tex).
+Build instructions are in [latex/README.md](latex/README.md).
+
 The planned notes explain how a common canonical Hamiltonian relates to the
 Euler top, Lagrange top, Duffing oscillator, Jacobi elliptic functions, Dixon
 elliptic functions, and lemniscate exponentials and sine/cosine functions.
