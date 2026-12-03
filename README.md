@@ -1,29 +1,44 @@
-# elliptic-fn-notes
+# Elliptic Hamiltonian Systems
 
-LaTeX and code for notes on elliptic function systems.
+Tutorial notes and computational notebooks on elliptic functions and classical
+mechanics, by Graham Hesketh.
 
-The combined manuscript starts at [latex/main.tex](latex/main.tex).
-Build instructions are in [latex/README.md](latex/README.md).
+The notes show how familiar systems arise as specialisations and projections of
+a common canonical Hamiltonian hierarchy. Each example follows the connection
+from the Hamiltonian and conserved modal powers to a scalar elliptic equation,
+Weierstrass sigma solutions, and an explicit map to the target variables.
 
-The planned notes explain how a common canonical Hamiltonian relates to the
-Euler top, Lagrange top, Duffing oscillator, Jacobi elliptic functions, Dixon
-elliptic functions, and lemniscate exponentials and sine/cosine functions.
-Each derivation starts from the paper's general hierarchy equation and makes
-the specialisation and position in the hierarchy explicit. Each case will have
-a marimo notebook with symbolic derivations and checks in
-SymPy, numerical checks and plots using mpmath, and a corresponding section in
-one LaTeX document. The existing paper and Jupyter notebooks are source material.
-Notebooks are reviewed before material is added to LaTeX.
+The individual systems and their elliptic solutions are well studied. The focus
+here is the shared Hamiltonian viewpoint and the intermediate calculations
+needed to follow it. The material is intended for readers learning elliptic
+functions and their applications, and could provide worked examples for a course.
 
-Each example should state the parameter and initial-data restrictions, the
-explicit map to the target system, any time reparameterisation, conserved
-quantities, and branch/domain assumptions. References should distinguish the
-known target equations and solutions from sources establishing the specific
-connection to the canonical Hamiltonian.
+## Reading the notes
 
-## Python environment
+The manuscript is assembled in [latex/main.tex](latex/main.tex). It introduces
+the hierarchy, collects the elliptic identities used throughout, and derives
+the common three-mode sigma solution before working through six examples.
 
-Tested with Python 3.14.7 on macOS ARM64:
+| Example | Main connection | Companion notebook |
+| --- | --- | --- |
+| Jacobi elliptic functions | Half-period sigma factors and the projections to `sn`, `cn`, `dn` | [Jacobi functions](marimo_notebooks/jacobi_elliptic.py) |
+| Euler top | An invariant three-mode family projected to body angular momentum | [Euler top](marimo_notebooks/euler_top.py) |
+| Duffing oscillator | Displacement and velocity obtained from modes and their products | [Duffing oscillator](marimo_notebooks/duffing_oscillator.py) |
+| Lagrange top | Canonical sigma solutions projected to angular momentum and the vertical vector | [Lagrange top](marimo_notebooks/lagrange_top.py) |
+| Dixon elliptic functions | Equal three-mode reduction and a third-period sigma representation | [Dixon functions](marimo_notebooks/dixon_elliptic.py) |
+| Lemniscate functions | Equal four-mode reduction, quarter-period sigma factors, and `cl ± i sl` | [Lemniscate functions](marimo_notebooks/lemniscate.py) |
+
+The manuscript also includes a cited table of nonlinear-optical models in the
+same hierarchy. Their derivations are left to the referenced works; these notes
+concentrate on classical mechanics and elliptic functions.
+
+## Running the notebooks
+
+The marimo notebooks combine tutorial text with SymPy derivations and checks,
+mpmath evaluations, and numerical comparisons. Run the commands below from the
+repository root so the notebooks can import their calculation helpers.
+
+The Python environment has been tested with Python 3.14.7 on macOS ARM64:
 
 ```sh
 python3.14 -m venv .venv
@@ -31,98 +46,61 @@ python3.14 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-`requirements.txt` pins mpmath to a master-branch commit containing `weierp`,
-`weierpprime`, `weierzeta`, and `weiersigma`. It also pins a compatible SymPy
-development commit whose dependency declaration allows development mpmath
-versions. These commit pins keep installations reproducible; refreshing master
-requires updating the mpmath pin and repeating the compatibility checks.
-The other direct dependencies are pinned; transitive dependencies are resolved
-by pip rather than locked.
+Installation requires Git because [requirements.txt](requirements.txt) pins
+mpmath and SymPy to source commits. The mpmath revision supplies native
+Weierstrass functions, including `weierp`, `weierpprime`, `weierzeta` and
+`weiersigma`; the SymPy revision accepts that development version of mpmath.
+Other direct dependencies are pinned, while pip resolves transitive dependencies.
 
-Launch a notebook with:
-
-```sh
-.venv/bin/python -m marimo edit path/to/notebook.py
-```
-
-The first review draft is [the Lagrange top](marimo_notebooks/lagrange_top.py):
-
-```sh
-.venv/bin/python -m marimo edit marimo_notebooks/lagrange_top.py
-```
-
-It is a self-contained tutorial: the explicit elliptic hierarchy, three-mode
-sigma integration, Lagrange sigma factors, matching constants and projection.
-Long coefficient formulas are expandable. The symbolic helper retains the
-underlying calculations and checks the compact tutorial formulas against
-them. The numerical helper uses native mpmath inverse-Weierstrass, sigma and
-zeta functions to compare the complete solutions with independent ODE
-integrations, with black-and-white lines and markers.
-Run the notebook from the repository root so its helper modules can be located.
-
-The [Euler-top tutorial](marimo_notebooks/euler_top.py) develops the invariant
-reduction `v_j = -u_j`, its angular-momentum scaling, and the resulting
-half-period sigma solution. It checks the mechanical integrals and reproduces
-the three-mode notebook's Euler-top example with native mpmath functions.
-
-```sh
-.venv/bin/python -m marimo edit marimo_notebooks/euler_top.py
-```
-
-The [Duffing-oscillator tutorial](marimo_notebooks/duffing_oscillator.py)
-derives the projection from the proportional-mode family, its conserved
-initial-data constraint, and the sigma solution. An expandable Jacobi form
-provides an independent analytic comparison. The numerical example retains
-the same black-and-white plotting style.
-
-```sh
-.venv/bin/python -m marimo edit marimo_notebooks/duffing_oscillator.py
-```
-
-The [Jacobi tutorial](marimo_notebooks/jacobi_elliptic.py) specialises the
-three-mode sigma solution to the half-periods giving `sn`, `cn` and `dn`.
-It derives the mode scaling, fixes the initial zero of `sn` through its
-derivative, and compares the sigma formulas with native mpmath Jacobi
-functions and independent ODE integrations. With initial modes
-`(0, i*sqrt(m), i)`, the consistent projection is `sn = -u_1/sqrt(m)`.
+Start with the Jacobi example:
 
 ```sh
 .venv/bin/python -m marimo edit marimo_notebooks/jacobi_elliptic.py
 ```
 
-The [Dixon tutorial](marimo_notebooks/dixon_elliptic.py) connects the weighted
-one-pair Hamiltonian with the equal-mode three-pair system. It derives the
-product cubic, third-period condition and compact sigma solutions, and checks
-the `alpha = 0.4` example against independent Dixon and canonical integrations.
-
-```sh
-.venv/bin/python -m marimo edit marimo_notebooks/dixon_elliptic.py
-```
-
-The [lemniscate tutorial](marimo_notebooks/lemniscate.py) develops the
-four-mode equal-mode reduction and its weighted one-pair Hamiltonian,
-then derives the quarter-period sigma solution for `cl + i*sl` and
-`cl - i*sl`. It checks the real lemniscate equations, all eight canonical
-equations, and the independent Jacobi `sn(z, -1)` / `cd(z, -1)` formulas.
-
-```sh
-.venv/bin/python -m marimo edit marimo_notebooks/lemniscate.py
-```
-
-To generate a read-only review copy:
+Substitute any notebook path from the table to open another example. To export
+a notebook as a standalone HTML document:
 
 ```sh
 mkdir -p build
-.venv/bin/python -m marimo export html marimo_notebooks/lagrange_top.py -o build/lagrange_top.html
-.venv/bin/python -m marimo export html marimo_notebooks/euler_top.py -o build/euler_top.html
-.venv/bin/python -m marimo export html marimo_notebooks/duffing_oscillator.py -o build/duffing_oscillator.html
 .venv/bin/python -m marimo export html marimo_notebooks/jacobi_elliptic.py -o build/jacobi_elliptic.html
-.venv/bin/python -m marimo export html marimo_notebooks/dixon_elliptic.py -o build/dixon_elliptic.html
-.venv/bin/python -m marimo export html marimo_notebooks/lemniscate.py -o build/lemniscate.html
 ```
 
-The environment checks cover the Weierstrass differential equation and the
-sigma/zeta derivative identities at 60-digit precision, SymPy simplification,
-`evalf` and mpmath-backed `lambdify`, a numerical Jacobi-function plot rendered
-to PNG, and execution/export of a small marimo notebook. These are compatibility
-checks, not validation of the mathematical derivations in the source notebooks.
+The numerical examples evaluate elliptic functions with 50-digit mpmath
+arithmetic. Independent trajectories use a classical fourth-order Runge–Kutta
+implementation with mpmath arithmetic. Matplotlib draws the black-and-white
+figures, with lines for analytic solutions and markers for comparison values.
+The notebooks report differential-equation residuals, conserved quantities and
+agreement with independent integrations or alternative elliptic formulas.
+
+## Building the manuscript
+
+A LaTeX installation with `latexmk`, `pdflatex`, Biber and the packages used in
+the manuscript is required. From the repository root:
+
+```sh
+cd latex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+```
+
+The compiled document is written to `latex/build/main.pdf`. The figure PDFs and
+reported validation values are included in `latex/figures/`; rebuilding the
+manuscript alone does not rerun the numerical calculations.
+
+To regenerate figures and validation values, use the Python scripts documented
+in [latex/README.md](latex/README.md). For example, from the repository root:
+
+```sh
+.venv/bin/python latex/figures/generate_jacobi.py
+```
+
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| [latex/](latex/) | Combined manuscript, bibliography, figures and figure-generation scripts |
+| [marimo_notebooks/](marimo_notebooks/) | Tutorial notebooks and their symbolic and numerical calculation helpers |
+| [jupyter_notebooks/](jupyter_notebooks/) | Earlier exploratory derivations and numerical examples |
+
+Generated HTML exports, LaTeX build files and other temporary outputs belong in
+the ignored `build/` directories. See [LICENSE](LICENSE) for the repository licence.
